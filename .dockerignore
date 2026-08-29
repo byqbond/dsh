@@ -1,0 +1,63 @@
+# 镜像构建时排除本机（Windows）状态与产物；
+# 容器内依赖/构建产物由 pnpm install 和 pnpm run build 重新生成。
+
+# VCS 与仓库元数据
+.git
+.gitattributes
+.github
+.gitlab-ci.yml
+
+# 本机依赖（Windows 编译的原生模块不能进入 Linux 镜像）
+**/node_modules
+.pnpm-store
+
+# 构建产物与缓存
+**/lib
+**/dist
+*.tsbuildinfo
+.dsh-build
+dist-exe
+coverage
+.artifacts
+.cache
+
+# 本机运行时数据
+.storages
+.sessions
+tmp
+.env
+.env.*
+*.log
+pnpm-debug.log
+
+# 编辑器 / 本机工具状态
+.claude
+.agents
+.vscode
+.idea
+.DS_Store
+mise.toml
+.humanize
+.playwright-mcp
+.orig
+.worktrees
+worktrees
+.typert-*
+
+# 测试快照与契约检查残留
+snapshots
+.doc-typecheck-*
+.node-next-types-*
+.oxlint-contract-*
+.oxlintrc.contract-*.json
+oxlint-contract-*.ts
+
+# Python 运行时产物与缓存
+python/**/__pycache__
+python/**/.pytest_cache
+python/sdk-runtime/src/deepseek_harness_runtime/runtime/deepseek-harness-sdk-runtime-*
+python/sdk-runtime/src/deepseek_harness_runtime/runtime/node
+
+# 本文件与 Dockerfile 无需进入镜像
+Dockerfile
+.dockerignore

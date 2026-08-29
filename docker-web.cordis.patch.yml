@@ -1,0 +1,15 @@
+# 容器部署覆盖层（通过 dsh web --patch 应用，晚于 profile 自身层）。
+#
+# web-startup 的命令行护栏拒绝字面量 --host 0.0.0.0（防暴露 RCE），
+# 但 webserver 的 config schema 接受 0.0.0.0 —— 显式配置层是留给
+# 受控部署（如本容器）的路径。替换 config 需重述全部字段。
+#
+# 宿主侧仍建议只在回环端口映射（见根目录 docker-compose.yml），
+# 不要把 3080 暴露到不可信网络。
+- id: webserver
+  config:
+    host: 0.0.0.0
+    port: !!js ctx.webStartup.port ?? 3080
+    compression: gzip
+    compressionLevel: 1
+    compressionThresholdBytes: 1024
